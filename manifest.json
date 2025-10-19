@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Cookie Editor Pro v2",
+  "version": "2.0.0",
+  "description": "Automatically log in and open Afrinvest homepage using saved session cookies.",
+   "permissions": [
+    "cookies",
+    "storage",
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.afrinvestor.com/*",
+    "https://afrinvestor.com/*",
+    "https://www.afrinvestor.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "192": "icons/icon192.png"
+    }
+  },
+  "icons": {
+    "192": "icons/icon192.png"
+  }
+}

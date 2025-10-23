@@ -1,6 +1,24 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const rememberMe = document.getElementById("rememberMe");
+
+  // Load saved credentials
+  chrome.storage.local.get(["email", "password"], (result) => {
+    if (result.email) {
+      emailInput.value = result.email;
+      rememberMe.checked = true;
+    }
+    if (result.password) {
+      passwordInput.value = result.password;
+    }
+  });
+});
+
 document.getElementById("loginBtn").addEventListener("click", async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value.trim();
+  const rememberMe = document.getElementById("rememberMe").checked;
   const status = document.getElementById("status");
 
   // Reset status
@@ -11,6 +29,14 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     status.textContent = "Please enter both fields.";
     status.classList.add("error");
     return;
+  }
+
+  if (rememberMe) {
+    // Save credentials
+    chrome.storage.local.set({ email, password });
+  } else {
+    // Clear credentials
+    chrome.storage.local.remove(["email", "password"]);
   }
 
   status.textContent = "Logging in...";
